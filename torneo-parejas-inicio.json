@@ -1,0 +1,178 @@
+{
+  "tournament": {
+    "name": "Torneo de Tres Bandas · Parejas",
+    "subtitle": "Campeonato Oficial · 12 Parejas · 4 Grupos · Mejor de 3 Sets",
+    "location": "Club de Billar",
+    "date": "2026-11-24",
+    "setTargetPoints": 15,
+    "bestOfSets": 3
+  },
+  "groups": [
+    {
+      "id": "A",
+      "name": "Grupo A",
+      "teams": [
+        {
+          "id": "P1",
+          "pairNumber": 1,
+          "name": "Fernando González / Javier Bohada",
+          "players": ["Fernando González (HCP 13 · Blanca · M)", "Javier Bohada (HCP 13 · Azul · L)"],
+          "hcpTotal": 26
+        },
+        {
+          "id": "P2",
+          "pairNumber": 2,
+          "name": "Jimy / Daniel O",
+          "players": ["Jimy (HCP 10 · Blanca · M)", "Daniel O (HCP 15 · Azul · L)"],
+          "hcpTotal": 25
+        },
+        {
+          "id": "P3",
+          "pairNumber": 3,
+          "name": "Reynaldo / Jaime Bohada",
+          "players": ["Reynaldo (HCP 10 · Azul · XL)", "Jaime Bohada (HCP 15 · Blanca · L)"],
+          "hcpTotal": 25
+        }
+      ],
+      "matches": [
+        { "id": "A-M1", "teamA": "P1", "teamB": "P2", "table": "Mesa 1", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "A-M2", "teamA": "P2", "teamB": "P3", "table": "Mesa 1", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "A-M3", "teamA": "P1", "teamB": "P3", "table": "Mesa 1", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Grupo B",
+      "teams": [
+        {
+          "id": "P4",
+          "pairNumber": 4,
+          "name": "Memo / Andres",
+          "players": ["Memo (HCP 12 · Blanca · M)", "Andres (HCP 14 · Azul · M)"],
+          "hcpTotal": 26
+        },
+        {
+          "id": "P5",
+          "pairNumber": 5,
+          "name": "Gilberto / Carlos Mario",
+          "players": ["Gilberto (HCP 13 · Blanca · M)", "Carlos Mario (HCP 13 · Azul · L)"],
+          "hcpTotal": 26
+        },
+        {
+          "id": "P6",
+          "pairNumber": 6,
+          "name": "Diego Parada / Leonardo",
+          "players": ["Diego Parada (HCP 10 · Azul · M)", "Leonardo (HCP 16 · Blanca · S)"],
+          "hcpTotal": 26
+        }
+      ],
+      "matches": [
+        { "id": "B-M1", "teamA": "P4", "teamB": "P5", "table": "Mesa 2", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "B-M2", "teamA": "P5", "teamB": "P6", "table": "Mesa 2", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "B-M3", "teamA": "P4", "teamB": "P6", "table": "Mesa 2", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Grupo C",
+      "teams": [
+        {
+          "id": "P7",
+          "pairNumber": 7,
+          "name": "Jimy 2 / Juan Moya",
+          "players": ["Jimy 2 (HCP 10 · Azul · L)", "Juan Moya (HCP 14 · Blanca · L)"],
+          "hcpTotal": 24
+        },
+        {
+          "id": "P8",
+          "pairNumber": 8,
+          "name": "John Pineda / Fredy cardenas",
+          "players": ["John Pineda (HCP 12 · Blanca · L)", "Fredy cardenas (HCP 14 · Azul · M)"],
+          "hcpTotal": 26
+        },
+        {
+          "id": "P9",
+          "pairNumber": 9,
+          "name": "Jonathan / Javier Diaz",
+          "players": ["Jonathan (HCP 10 · Azul · M)", "Javier Diaz (HCP 17 · Azul · XL)"],
+          "hcpTotal": 27
+        }
+      ],
+      "matches": [
+        { "id": "C-M1", "teamA": "P7", "teamB": "P8", "table": "Mesa 3", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "C-M2", "teamA": "P8", "teamB": "P9", "table": "Mesa 3", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "C-M3", "teamA": "P7", "teamB": "P9", "table": "Mesa 3", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Grupo D",
+      "teams": [
+        {
+          "id": "P10",
+          "pairNumber": 10,
+          "name": "Miller / Javier Patiño",
+          "players": ["Miller (HCP 10 · Blanca · M)", "Javier Patiño (HCP 15 · Azul · L)"],
+          "hcpTotal": 25
+        },
+        {
+          "id": "P11",
+          "pairNumber": 11,
+          "name": "German Mejia / Gustavo",
+          "players": ["German Mejia (HCP 13 · Azul · M)", "Gustavo (HCP 14 · Blanca · L)"],
+          "hcpTotal": 27
+        },
+        {
+          "id": "P12",
+          "pairNumber": 12,
+          "name": "Jorge Grisales / Cristian Sneyder",
+          "players": ["Jorge Grisales (HCP 11 · Blanca · M)", "Cristian Sneyder (HCP 14 · Azul · XL)"],
+          "hcpTotal": 25
+        }
+      ],
+      "matches": [
+        { "id": "D-M1", "teamA": "P10", "teamB": "P11", "table": "Mesa 4", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "D-M2", "teamA": "P11", "teamB": "P12", "table": "Mesa 4", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+        { "id": "D-M3", "teamA": "P10", "teamB": "P12", "table": "Mesa 4", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] }
+      ]
+    }
+  ],
+  "reservePair": {
+    "id": "P13",
+    "pairNumber": "12-B",
+    "name": "Sergio / Edinson",
+    "players": ["Sergio (HCP 14 · Blanca · L)", "Edinson (HCP 12 · Blanca · M)"],
+    "hcpTotal": 26,
+    "note": "En la imagen aparecen 13 filas (la pareja 12 está repetida); esta pareja queda como reserva para mantener 12 equipos en 4 grupos."
+  },
+  "knockout": {
+    "quarterfinals": [
+      { "id": "QF1", "label": "Cuartos 1 (1°A vs 2°B)", "slotA": "A1", "slotB": "B2", "table": "Mesa 1", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+      { "id": "QF2", "label": "Cuartos 2 (1°C vs 2°D)", "slotA": "C1", "slotB": "D2", "table": "Mesa 2", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+      { "id": "QF3", "label": "Cuartos 3 (1°B vs 2°A)", "slotA": "B1", "slotB": "A2", "table": "Mesa 3", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+      { "id": "QF4", "label": "Cuartos 4 (1°D vs 2°C)", "slotA": "D1", "slotB": "C2", "table": "Mesa 4", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] }
+    ],
+    "semifinals": [
+      { "id": "SF1", "label": "Semifinal 1", "fromA": "QF1", "fromB": "QF2", "table": "Mesa 1", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] },
+      { "id": "SF2", "label": "Semifinal 2", "fromA": "QF3", "fromB": "QF4", "table": "Mesa 2", "status": "pending", "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }] }
+    ],
+    "thirdPlace": {
+      "id": "P3",
+      "label": "3er y 4to Puesto",
+      "fromA": "SF1_LOSER",
+      "fromB": "SF2_LOSER",
+      "table": "Mesa 2",
+      "status": "pending",
+      "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }]
+    },
+    "final": {
+      "id": "FIN",
+      "label": "Gran Final",
+      "fromA": "SF1_WINNER",
+      "fromB": "SF2_WINNER",
+      "table": "Mesa Central",
+      "status": "pending",
+      "sets": [{ "a": 0, "b": 0 }, { "a": 0, "b": 0 }]
+    }
+  }
+}

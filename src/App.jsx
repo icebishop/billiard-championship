@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import confetti from 'canvas-confetti';
 import {
   Trophy,
@@ -14,61 +14,48 @@ import {
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
-import sampleChampionship from './data/sampleChampionship.json';
 import { resolveTournament, validateTournamentJson } from './utils/tournamentEngine';
+import { loadTournament, saveMatch, resetTournamentScores, createTournament } from './lib/tournamentApi';
 import GroupsView from './components/GroupsView';
 import KnockoutView from './components/KnockoutView';
 import MatchModal from './components/MatchModal';
 import JsonHelpModal from './components/JsonHelpModal';
 
-function deepClone(obj) {
-  return JSON.parse(JSON.stringify(obj));
-}
-
-function clearScores(data) {
-  const copy = deepClone(data);
-  for (const g of copy.groups || []) {
-    for (const m of g.matches || []) {
-      m.status = 'pending';
-      m.sets = [{ a: 0, b: 0 }, { a: 0, b: 0 }];
-    }
-  }
-  const ko = copy.knockout || {};
-  for (const m of ko.quarterfinals || []) {
-    m.status = 'pending';
-    m.sets = [{ a: 0, b: 0 }, { a: 0, b: 0 }];
-  }
-  for (const m of ko.semifinals || []) {
-    m.status = 'pending';
-    m.sets = [{ a: 0, b: 0 }, { a: 0, b: 0 }];
-  }
-  if (ko.thirdPlace) {
-    ko.thirdPlace.status = 'pending';
-    ko.thirdPlace.sets = [{ a: 0, b: 0 }, { a: 0, b: 0 }];
-  }
-  if (ko.final) {
-    ko.final.status = 'pending';
-    ko.final.sets = [{ a: 0, b: 0 }, { a: 0, b: 0 }];
-  }
-  return copy;
-}
+// Fixed UUID matching the seed in 003_seed.sql.
+// Replace with a URL param or env var if you host multiple tournaments.
+const TOURNAMENT_ID = '00000000-0000-0000-0000-000000000001';
 
 export default function App() {
-  const [tournamentData, setTournamentData] = useState(() => deepClone(sampleChampionship));
+  const [tournamentData, setTournamentData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'groups' | 'knockout'
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [banner, setBanner] = useState(null); // { type: 'ok' | 'err', text: string }
 
-  const resolved = useMemo(() => resolveTournament(tournamentData), [tournamentData]);
+  // Load tournament from Supabase on mount
+  useEffect(() => {
+    setLoading(true);
+    loadTournament(TOURNAMENT_ID)
+      .then((data) => setTournamentData(data))
+      .catch((err) => showBanner('err', `Error al cargar el torneo: ${err.message}`))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const resolved = useMemo(
+    () => (tournamentData ? resolveTournament(tournamentData) : null),
+    [tournamentData]
+  );
 
   const totalMatches = useMemo(() => {
+    if (!resolved) return 0;
     const groupCount = resolved.groupResults.reduce((acc, g) => acc + g.matches.length, 0);
     return groupCount + resolved.quarterfinals.length + resolved.semifinals.length + 2;
   }, [resolved]);
 
   const finishedMatches = useMemo(() => {
+    if (!resolved) return 0;
     const groupDone = resolved.groupResults.reduce((acc, g) => acc + g.finishedMatches, 0);
     const qfDone = resolved.quarterfinals.filter((m) => m.eval.isFinished).length;
     const sfDone = resolved.semifinals.filter((m) => m.eval.isFinished).length;
@@ -82,7 +69,7 @@ export default function App() {
     window.__championshipBannerTimer = window.setTimeout(() => setBanner(null), 4500);
   };
 
-  const loadJsonText = (text, fileName = 'archivo.json') => {
+  const loadJsonText = async (text, fileName = 'archivo.json') => {
     try {
       const parsed = JSON.parse(text);
       const err = validateTournamentJson(parsed);
@@ -90,10 +77,13 @@ export default function App() {
         showBanner('err', err);
         return;
       }
-      setTournamentData(parsed);
+      showBanner('ok', 'Guardando campeonato en Supabase…');
+      const newId = await createTournament(parsed);
+      const data = await loadTournament(newId);
+      setTournamentData(data);
       showBanner('ok', `Campeonato cargado correctamente desde ${fileName}.`);
     } catch (e) {
-      showBanner('err', `Error al leer JSON: ${e.message}`);
+      showBanner('err', `Error al cargar JSON: ${e.message}`);
     }
   };
 
@@ -125,60 +115,38 @@ export default function App() {
     showBanner('ok', 'Archivo JSON exportado.');
   };
 
-  const handleResetScores = () => {
-    if (window.confirm('¿Limpiar todos los marcadores para iniciar un torneo nuevo?')) {
-      setTournamentData((prev) => clearScores(prev));
+  const handleResetScores = async () => {
+    if (!window.confirm('¿Limpiar todos los marcadores para iniciar un torneo nuevo?')) return;
+    try {
+      await resetTournamentScores(TOURNAMENT_ID);
+      const data = await loadTournament(TOURNAMENT_ID);
+      setTournamentData(data);
       showBanner('ok', 'Marcadores reiniciados.');
+    } catch (e) {
+      showBanner('err', `Error al reiniciar: ${e.message}`);
     }
   };
 
-  const handleLoadSample = () => {
-    setTournamentData(deepClone(sampleChampionship));
-    showBanner('ok', 'Datos de ejemplo restaurados.');
+  const handleLoadSample = async () => {
+    try {
+      const data = await loadTournament(TOURNAMENT_ID);
+      setTournamentData(data);
+      showBanner('ok', 'Datos recargados desde Supabase.');
+    } catch (e) {
+      showBanner('err', `Error al recargar: ${e.message}`);
+    }
   };
 
-  const handleSaveMatch = (match, updates) => {
-    setTournamentData((prev) => {
-      const next = deepClone(prev);
-
-      if (match.stage === 'group') {
-        for (const g of next.groups) {
-          const target = g.matches.find((m) => m.id === match.id);
-          if (target) {
-            target.sets = updates.sets;
-            target.table = updates.table;
-            target.status = updates.status;
-          }
-        }
-      } else if (match.stage === 'quarterfinal') {
-        const target = next.knockout.quarterfinals.find((m) => m.id === match.id);
-        if (target) {
-          target.sets = updates.sets;
-          target.table = updates.table;
-          target.status = updates.status;
-        }
-      } else if (match.stage === 'semifinal') {
-        const target = next.knockout.semifinals.find((m) => m.id === match.id);
-        if (target) {
-          target.sets = updates.sets;
-          target.table = updates.table;
-          target.status = updates.status;
-        }
-      } else if (match.stage === 'thirdPlace' && next.knockout.thirdPlace) {
-        next.knockout.thirdPlace.sets = updates.sets;
-        next.knockout.thirdPlace.table = updates.table;
-        next.knockout.thirdPlace.status = updates.status;
-      } else if (match.stage === 'final' && next.knockout.final) {
-        next.knockout.final.sets = updates.sets;
-        next.knockout.final.table = updates.table;
-        next.knockout.final.status = updates.status;
-      }
-
-      return next;
-    });
-
-    setSelectedMatch(null);
-    showBanner('ok', `Marcador actualizado (${match.label || match.id}).`);
+  const handleSaveMatch = async (match, updates) => {
+    try {
+      await saveMatch(TOURNAMENT_ID, match.id, updates);
+      const data = await loadTournament(TOURNAMENT_ID);
+      setTournamentData(data);
+      setSelectedMatch(null);
+      showBanner('ok', `Marcador actualizado (${match.label || match.id}).`);
+    } catch (e) {
+      showBanner('err', `Error al guardar: ${e.message}`);
+    }
   };
 
   const handleCelebrate = () => {
@@ -199,7 +167,28 @@ export default function App() {
     reader.readAsText(file);
   };
 
-  const tInfo = resolved.tournament;
+  const tInfo = resolved?.tournament ?? {};
+
+  if (loading || !resolved) {
+    return (
+      <div
+        style={{
+          minHeight: '100dvh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'var(--bg)',
+          color: 'var(--text-muted)',
+          fontFamily: 'var(--font-ui)',
+          fontSize: 14,
+          gap: 10,
+        }}
+      >
+        <Trophy size={18} />
+        Cargando campeonato…
+      </div>
+    );
+  }
 
   return (
     <div

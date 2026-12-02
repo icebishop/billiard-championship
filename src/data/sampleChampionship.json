@@ -1,9 +1,9 @@
 {
   "tournament": {
-    "name": "Torneo de Tres Bandas · Parejas",
-    "subtitle": "Campeonato Oficial · 12 Parejas · 4 Grupos · Mejor de 3 Sets",
-    "location": "Club de Billar",
-    "date": "2026-11-24",
+    "name": "Torneo Interno de Parejas 2026",
+    "subtitle": "Manchester Billares · 12 Parejas · 4 Grupos · Tacada Alterna",
+    "location": "Manchester Billares",
+    "date": "2026-12-01",
     "setTargetPoints": 15,
     "bestOfSets": 3
   },
@@ -11,36 +11,37 @@
     {
       "id": "A",
       "name": "Grupo A",
+      "scheduledDay": "Martes 1 de Diciembre",
       "teams": [
         {
           "id": "P1",
           "pairNumber": 1,
-          "name": "Fernando González / Javier Bohada",
+          "name": "Reynaldo / Jaime Bohada",
           "players": [
-            "Fernando González (HCP 13 · Blanca · M)",
-            "Javier Bohada (HCP 13 · Azul · L)"
+            "Reynaldo",
+            "Jaime Bohada"
           ],
-          "hcpTotal": 26
+          "hcpTotal": 25
         },
         {
           "id": "P2",
           "pairNumber": 2,
-          "name": "Jimy / Daniel O",
+          "name": "Jonathan / Javier Díaz",
           "players": [
-            "Jimy (HCP 10 · Blanca · M)",
-            "Daniel O (HCP 15 · Azul · L)"
+            "Jonathan",
+            "Javier Díaz"
           ],
-          "hcpTotal": 25
+          "hcpTotal": 27
         },
         {
           "id": "P3",
           "pairNumber": 3,
-          "name": "Reynaldo / Jaime Bohada",
+          "name": "Sergio / Javier Bohada",
           "players": [
-            "Reynaldo (HCP 10 · Azul · XL)",
-            "Jaime Bohada (HCP 15 · Blanca · L)"
+            "Sergio",
+            "Javier Bohada"
           ],
-          "hcpTotal": 25
+          "hcpTotal": 27
         }
       ],
       "matches": [
@@ -51,14 +52,8 @@
           "table": "Mesa 1",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -68,14 +63,8 @@
           "table": "Mesa 1",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -85,14 +74,8 @@
           "table": "Mesa 1",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         }
       ]
@@ -100,36 +83,37 @@
     {
       "id": "B",
       "name": "Grupo B",
+      "scheduledDay": "Martes 1 de Diciembre",
       "teams": [
         {
           "id": "P4",
           "pairNumber": 4,
-          "name": "Memo / Andres",
+          "name": "Jorge Grisales / Cristian Sneyder",
           "players": [
-            "Memo (HCP 12 · Blanca · M)",
-            "Andres (HCP 14 · Azul · M)"
+            "Jorge Grisales",
+            "Cristian Sneyder"
           ],
-          "hcpTotal": 26
+          "hcpTotal": 25
         },
         {
           "id": "P5",
           "pairNumber": 5,
-          "name": "Gilberto / Carlos Mario",
+          "name": "Miller / Javier Patiño",
           "players": [
-            "Gilberto (HCP 13 · Blanca · M)",
-            "Carlos Mario (HCP 13 · Azul · L)"
+            "Miller",
+            "Javier Patiño"
           ],
-          "hcpTotal": 26
+          "hcpTotal": 25
         },
         {
           "id": "P6",
           "pairNumber": 6,
-          "name": "Diego Parada / Leonardo",
+          "name": "Germán Mejía / Gustavo",
           "players": [
-            "Diego Parada (HCP 10 · Azul · M)",
-            "Leonardo (HCP 16 · Blanca · S)"
+            "Germán Mejía",
+            "Gustavo"
           ],
-          "hcpTotal": 26
+          "hcpTotal": 27
         }
       ],
       "matches": [
@@ -140,14 +124,8 @@
           "table": "Mesa 2",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -157,14 +135,8 @@
           "table": "Mesa 2",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -174,14 +146,8 @@
           "table": "Mesa 2",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         }
       ]
@@ -189,36 +155,37 @@
     {
       "id": "C",
       "name": "Grupo C",
+      "scheduledDay": "Miércoles 2 de Diciembre",
       "teams": [
         {
           "id": "P7",
           "pairNumber": 7,
-          "name": "Jimy 2 / Juan Moya",
+          "name": "John Pineda / Fredy Cárdenas",
           "players": [
-            "Jimy 2 (HCP 10 · Azul · L)",
-            "Juan Moya (HCP 14 · Blanca · L)"
+            "John Pineda",
+            "Fredy Cárdenas"
           ],
-          "hcpTotal": 24
+          "hcpTotal": 26
         },
         {
           "id": "P8",
           "pairNumber": 8,
-          "name": "John Pineda / Fredy cardenas",
+          "name": "Diego Parada / Leonardo",
           "players": [
-            "John Pineda (HCP 12 · Blanca · L)",
-            "Fredy cardenas (HCP 14 · Azul · M)"
+            "Diego Parada",
+            "Leonardo"
           ],
           "hcpTotal": 26
         },
         {
           "id": "P9",
           "pairNumber": 9,
-          "name": "Jonathan / Javier Diaz",
+          "name": "Jimy / Daniel O",
           "players": [
-            "Jonathan (HCP 10 · Azul · M)",
-            "Javier Diaz (HCP 17 · Azul · XL)"
+            "Jimy",
+            "Daniel O"
           ],
-          "hcpTotal": 27
+          "hcpTotal": 25
         }
       ],
       "matches": [
@@ -229,14 +196,8 @@
           "table": "Mesa 3",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -246,14 +207,8 @@
           "table": "Mesa 3",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -263,14 +218,8 @@
           "table": "Mesa 3",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         }
       ]
@@ -278,36 +227,37 @@
     {
       "id": "D",
       "name": "Grupo D",
+      "scheduledDay": "Miércoles 2 de Diciembre",
       "teams": [
         {
           "id": "P10",
           "pairNumber": 10,
-          "name": "Miller / Javier Patiño",
+          "name": "Jimy 2 / Juan Moya",
           "players": [
-            "Miller (HCP 10 · Blanca · M)",
-            "Javier Patiño (HCP 15 · Azul · L)"
+            "Jimy 2",
+            "Juan Moya"
           ],
-          "hcpTotal": 25
+          "hcpTotal": 24
         },
         {
           "id": "P11",
           "pairNumber": 11,
-          "name": "German Mejia / Gustavo",
+          "name": "Gilberto / Carlos Mario",
           "players": [
-            "German Mejia (HCP 13 · Azul · M)",
-            "Gustavo (HCP 14 · Blanca · L)"
+            "Gilberto",
+            "Carlos Mario"
           ],
-          "hcpTotal": 27
+          "hcpTotal": 26
         },
         {
           "id": "P12",
           "pairNumber": 12,
-          "name": "Jorge Grisales / Cristian Sneyder",
+          "name": "Memo / Andrés",
           "players": [
-            "Jorge Grisales (HCP 11 · Blanca · M)",
-            "Cristian Sneyder (HCP 14 · Azul · XL)"
+            "Memo",
+            "Andrés"
           ],
-          "hcpTotal": 25
+          "hcpTotal": 26
         }
       ],
       "matches": [
@@ -318,14 +268,8 @@
           "table": "Mesa 4",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -335,14 +279,8 @@
           "table": "Mesa 4",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         },
         {
@@ -352,30 +290,13 @@
           "table": "Mesa 4",
           "status": "pending",
           "sets": [
-            {
-              "a": 0,
-              "b": 0
-            },
-            {
-              "a": 0,
-              "b": 0
-            }
+            { "a": 0, "b": 0 },
+            { "a": 0, "b": 0 }
           ]
         }
       ]
     }
   ],
-  "reservePair": {
-    "id": "P13",
-    "pairNumber": "12-B",
-    "name": "Sergio / Edinson",
-    "players": [
-      "Sergio (HCP 14 · Blanca · L)",
-      "Edinson (HCP 12 · Blanca · M)"
-    ],
-    "hcpTotal": 26,
-    "note": "En la imagen aparecen 13 filas (la pareja 12 está repetida); esta pareja queda como reserva para mantener 12 equipos en 4 grupos."
-  },
   "knockout": {
     "quarterfinals": [
       {
@@ -386,14 +307,8 @@
         "table": "Mesa 1",
         "status": "pending",
         "sets": [
-          {
-            "a": 0,
-            "b": 0
-          },
-          {
-            "a": 0,
-            "b": 0
-          }
+          { "a": 0, "b": 0 },
+          { "a": 0, "b": 0 }
         ]
       },
       {
@@ -404,14 +319,8 @@
         "table": "Mesa 2",
         "status": "pending",
         "sets": [
-          {
-            "a": 0,
-            "b": 0
-          },
-          {
-            "a": 0,
-            "b": 0
-          }
+          { "a": 0, "b": 0 },
+          { "a": 0, "b": 0 }
         ]
       },
       {
@@ -422,14 +331,8 @@
         "table": "Mesa 3",
         "status": "pending",
         "sets": [
-          {
-            "a": 0,
-            "b": 0
-          },
-          {
-            "a": 0,
-            "b": 0
-          }
+          { "a": 0, "b": 0 },
+          { "a": 0, "b": 0 }
         ]
       },
       {
@@ -440,14 +343,8 @@
         "table": "Mesa 4",
         "status": "pending",
         "sets": [
-          {
-            "a": 0,
-            "b": 0
-          },
-          {
-            "a": 0,
-            "b": 0
-          }
+          { "a": 0, "b": 0 },
+          { "a": 0, "b": 0 }
         ]
       }
     ],
@@ -460,14 +357,8 @@
         "table": "Mesa 1",
         "status": "pending",
         "sets": [
-          {
-            "a": 0,
-            "b": 0
-          },
-          {
-            "a": 0,
-            "b": 0
-          }
+          { "a": 0, "b": 0 },
+          { "a": 0, "b": 0 }
         ]
       },
       {
@@ -478,14 +369,8 @@
         "table": "Mesa 2",
         "status": "pending",
         "sets": [
-          {
-            "a": 0,
-            "b": 0
-          },
-          {
-            "a": 0,
-            "b": 0
-          }
+          { "a": 0, "b": 0 },
+          { "a": 0, "b": 0 }
         ]
       }
     ],
@@ -497,14 +382,8 @@
       "table": "Mesa 2",
       "status": "pending",
       "sets": [
-        {
-          "a": 0,
-          "b": 0
-        },
-        {
-          "a": 0,
-          "b": 0
-        }
+        { "a": 0, "b": 0 },
+        { "a": 0, "b": 0 }
       ]
     },
     "final": {
@@ -515,14 +394,8 @@
       "table": "Mesa Central",
       "status": "pending",
       "sets": [
-        {
-          "a": 0,
-          "b": 0
-        },
-        {
-          "a": 0,
-          "b": 0
-        }
+        { "a": 0, "b": 0 },
+        { "a": 0, "b": 0 }
       ]
     }
   }

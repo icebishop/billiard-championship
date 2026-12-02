@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trophy, Award, Edit3 } from 'lucide-react';
 
-export default function MatchCard({ match, onSelect, variant = 'default' }) {
+export default function MatchCard({ match, onSelect, variant = 'default', bestOfSets = 1 }) {
   const { teamAObj, teamBObj, slotALabel, slotBLabel, eval: ev, sets = [], table, label } = match;
   const isFinal = variant === 'final';
   const isThird = variant === 'third';
@@ -78,9 +78,9 @@ export default function MatchCard({ match, onSelect, variant = 'default' }) {
           )}
         </div>
 
-        {/* Individual 3-set scores */}
+        {/* Individual set scores */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          {[0, 1, 2].map((idx) => {
+          {Array.from({ length: bestOfSets }, (_, idx) => {
             const s = sets[idx];
             const val = s ? (side === 'A' ? s.a : s.b) : null;
             const oppVal = s ? (side === 'A' ? s.b : s.a) : null;
@@ -221,7 +221,7 @@ export default function MatchCard({ match, onSelect, variant = 'default' }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontSize: 9.5, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-            S1 · S2 · S3
+            {Array.from({ length: bestOfSets }, (_, i) => `S${i + 1}`).join(' · ')}
           </span>
           {onSelect && <Edit3 size={11} color="var(--text-muted)" />}
         </div>

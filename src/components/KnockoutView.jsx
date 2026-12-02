@@ -2,7 +2,7 @@ import React from 'react';
 import MatchCard from './MatchCard';
 import { Trophy, Swords, Award, Sparkles } from 'lucide-react';
 
-export default function KnockoutView({ resolved, onSelectMatch, onCelebrate }) {
+export default function KnockoutView({ resolved, onSelectMatch, onCelebrate, bestOfSets = 1 }) {
   const { quarterfinals, semifinals, thirdPlace, finalMatch, podium } = resolved;
 
   const podiumCards = [
@@ -169,7 +169,7 @@ export default function KnockoutView({ resolved, onSelectMatch, onCelebrate }) {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {quarterfinals.map((m) => (
-              <MatchCard key={m.id} match={m} onSelect={onSelectMatch} />
+              <MatchCard key={m.id} match={m} onSelect={onSelectMatch} bestOfSets={bestOfSets} />
             ))}
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function KnockoutView({ resolved, onSelectMatch, onCelebrate }) {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {semifinals.map((m) => (
-              <MatchCard key={m.id} match={m} onSelect={onSelectMatch} />
+              <MatchCard key={m.id} match={m} onSelect={onSelectMatch} bestOfSets={bestOfSets} />
             ))}
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function KnockoutView({ resolved, onSelectMatch, onCelebrate }) {
               >
                 <Trophy size={13} /> GRAN FINAL (1° y 2° Puesto)
               </div>
-              <MatchCard match={finalMatch} onSelect={onSelectMatch} variant="final" />
+              <MatchCard match={finalMatch} onSelect={onSelectMatch} variant="final" bestOfSets={bestOfSets} />
             </div>
 
             <div>
@@ -253,7 +253,7 @@ export default function KnockoutView({ resolved, onSelectMatch, onCelebrate }) {
               >
                 <Award size={13} /> TERCER Y CUARTO PUESTO
               </div>
-              <MatchCard match={thirdPlace} onSelect={onSelectMatch} variant="third" />
+              <MatchCard match={thirdPlace} onSelect={onSelectMatch} variant="third" bestOfSets={bestOfSets} />
             </div>
           </div>
         </div>

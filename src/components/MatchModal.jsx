@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { X, Save, Trophy } from 'lucide-react';
 import { evaluateMatch } from '../utils/tournamentEngine';
 
-export default function MatchModal({ match, onClose, onSave }) {
-  const initialSets = [0, 1, 2].map((i) => ({
+export default function MatchModal({ match, onClose, onSave, bestOfSets = 1 }) {
+  const initialSets = Array.from({ length: bestOfSets }, (_, i) => ({
     a: match?.sets?.[i]?.a ?? 0,
     b: match?.sets?.[i]?.b ?? 0,
   }));
@@ -14,7 +14,7 @@ export default function MatchModal({ match, onClose, onSave }) {
 
   if (!match) return null;
 
-  const previewEval = evaluateMatch({ sets, status }, 3);
+  const previewEval = evaluateMatch({ sets, status }, bestOfSets);
   const nameA = match.teamAObj?.name || match.slotALabel || 'Equipo A';
   const nameB = match.teamBObj?.name || match.slotBLabel || 'Equipo B';
 
@@ -25,12 +25,7 @@ export default function MatchModal({ match, onClose, onSave }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cleanedSets = sets.filter((s, idx) => idx < 2 || s.a > 0 || s.b > 0);
-    onSave(match, {
-      table,
-      status,
-      sets: cleanedSets,
-    });
+    onSave(match, { table, status, sets });
   };
 
   return (
@@ -77,7 +72,7 @@ export default function MatchModal({ match, onClose, onSave }) {
               {match.label || match.id}
             </h3>
             <p style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
-              Marcador al mejor de 3 sets · {match.groupName || 'Fase Eliminatoria'}
+              {bestOfSets === 1 ? 'Set único' : `Mejor de ${bestOfSets} sets`} · {match.groupName || 'Fase Eliminatoria'}
             </p>
           </div>
           <button type="button" className="tb-ghost" onClick={onClose} style={{ padding: '0 8px' }}>
@@ -131,7 +126,7 @@ export default function MatchModal({ match, onClose, onSave }) {
           </div>
         </div>
 
-        {/* 3 Sets Inputs */}
+        {/* Set Inputs */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div
             style={{

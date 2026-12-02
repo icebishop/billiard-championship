@@ -2,7 +2,7 @@ import React from 'react';
 import MatchCard from './MatchCard';
 import { CheckCircle2, Users } from 'lucide-react';
 
-export default function GroupsView({ groupResults, onSelectMatch }) {
+export default function GroupsView({ groupResults, onSelectMatch, bestOfSets = 1 }) {
   return (
     <section className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div
@@ -230,7 +230,7 @@ export default function GroupsView({ groupResults, onSelectMatch }) {
                 Partidos del Grupo (Al mejor de 3 sets)
               </div>
               {group.matches.map((m) => (
-                <MatchCard key={m.id} match={m} onSelect={onSelectMatch} />
+                <MatchCard key={m.id} match={m} onSelect={onSelectMatch} bestOfSets={bestOfSets} />
               ))}
             </div>
           </div>

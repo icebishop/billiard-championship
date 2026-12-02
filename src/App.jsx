@@ -168,6 +168,7 @@ export default function App() {
   };
 
   const tInfo = resolved?.tournament ?? {};
+  const bestOfSets = tInfo.bestOfSets ?? 1;
 
   if (loading || !resolved) {
     return (
@@ -444,6 +445,7 @@ export default function App() {
             resolved={resolved}
             onSelectMatch={setSelectedMatch}
             onCelebrate={handleCelebrate}
+            bestOfSets={bestOfSets}
           />
         )}
 
@@ -451,6 +453,7 @@ export default function App() {
           <GroupsView
             groupResults={resolved.groupResults}
             onSelectMatch={setSelectedMatch}
+            bestOfSets={bestOfSets}
           />
         )}
       </main>
@@ -489,6 +492,7 @@ export default function App() {
           match={selectedMatch}
           onClose={() => setSelectedMatch(null)}
           onSave={handleSaveMatch}
+          bestOfSets={bestOfSets}
         />
       )}
 
